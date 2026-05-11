@@ -1,13 +1,16 @@
 package io.github.sbracely.helloworldspringbootweb;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController("/hello")
+@RestController
+@RequestMapping("/hello")
 public class HelloController {
 
     @GetMapping
-    public String hello(String name) {
+    public String hello(@RequestParam(defaultValue = "World") String name) {
         return "Hello " + name;
     }
 }
