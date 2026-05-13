@@ -50,6 +50,7 @@
                 <configuration>
                     <docker>
                         <host>unix://${env.XDG_RUNTIME_DIR}/podman/podman.sock</host>
+                        <bindHostToBuilder>true</bindHostToBuilder>
                     </docker>
                 </configuration>
             </plugin>
