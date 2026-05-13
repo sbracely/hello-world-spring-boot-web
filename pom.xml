@@ -47,6 +47,12 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <docker>
+                        <host>unix://${env.XDG_RUNTIME_DIR}/podman/podman.sock</host>
+                        <bindHostToBuilder>true</bindHostToBuilder>
+                    </docker>
+                </configuration>
             </plugin>
         </plugins>
     </build>
